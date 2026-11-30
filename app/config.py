@@ -45,3 +45,10 @@ class Settings(BaseSettings):
         gt=0,
         validation_alias="REQUEST_TIMOUT_SECONDS",
     )
+
+    max_retries: int = Field(
+        default=3,
+        gt=0,
+        le=5,
+        validation_alias="MAX_RETRIES",
+    )
