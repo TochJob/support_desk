@@ -39,3 +39,9 @@ class Settings(BaseSettings):
         env_ignore_empty=True,
         extra="ignore",
     )
+
+    request_timeout_seconds: int = Field(
+        default=30,
+        gt=0,
+        validation_alias="REQUEST_TIMOUT_SECONDS",
+    )

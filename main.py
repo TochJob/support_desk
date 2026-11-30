@@ -19,7 +19,10 @@ def main() -> None:
     client = LLMClient(settings)
     support_service = SupportService(client)
 
-    run_console(support_service, app_env=settings.app_env, configured_model=settings.model)
+    try:
+        run_console(support_service, app_env=settings.app_env, configured_model=settings.model)
+    finally:
+        client.close()
 
 
 if __name__ == "__main__":
